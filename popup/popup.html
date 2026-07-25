@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlexyPe Inspector</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <span class="logo-icon">FP</span>
+        <h1>FlexyPe Inspector</h1>
+      </div>
+      <div id="status-badge" class="badge scanning">Scanning...</div>
+    </header>
+
+    <main>
+      <!-- Store Information -->
+      <section class="card">
+        <h2>Store Information</h2>
+        <div class="grid-2-col" id="store-info-container">
+          <div class="info-item">
+            <span class="label">Shop Name</span>
+            <span class="value placeholder">Loading...</span>
+          </div>
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- FlexyPe Products -->
+      <section class="card">
+        <h2>FlexyPe Products</h2>
+        <div class="product-list" id="flexype-products-container">
+          <!-- Populated by JS -->
+          <div class="product-item">
+            <div class="product-info">
+              <span class="product-name">FlexyPe Checkout</span>
+              <span class="badge grey">Checking</span>
+            </div>
+          </div>
+          <div class="product-item">
+            <div class="product-info">
+              <span class="product-name">FlexyPass</span>
+              <span class="badge grey">Checking</span>
+            </div>
+          </div>
+          <div class="product-item">
+            <div class="product-info">
+              <span class="product-name">FlexyCart</span>
+              <span class="badge grey">Checking</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Disabled Integrations -->
+      <section class="card">
+        <h2>Disabled / Commented Integrations</h2>
+        <div id="disabled-integrations-container">
+           <div class="empty-state">Scanning for disabled snippets...</div>
+        </div>
+      </section>
+      
+      <!-- Third-Party Apps -->
+      <section class="card">
+        <h2>Detected Apps & Scripts</h2>
+        <div id="apps-container" class="tags-container">
+          <!-- Populated by JS -->
+           <span class="tag placeholder">Loading...</span>
+        </div>
+      </section>
+    </main>
+    
+    <footer>
+      <button id="rescan-btn" class="primary-btn">Rescan Page</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

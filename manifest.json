@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "FlexyPe Shopify Inspector",
+  "version": "1.0",
+  "description": "Internal tool to inspect Shopify storefronts for FlexyPe integrations and other diagnostics.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.myshopify.com/*", "*://*/*"],
+      "js": ["scripts/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["scripts/inject.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
